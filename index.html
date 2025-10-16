@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AISALON - Jasa Panggilan Salon Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+        }
+        
+        .peach-gradient {
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 50%, #fb923c 100%);
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .falling-animation {
+            animation: fall 4s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes fall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .falling-item {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .photo-frame {
+            border: 8px solid #f9a8d4;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 8px 32px rgba(249, 168, 212, 0.3);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #be185d;
+            font-style: italic;
+        }
+        
+        .nav-active {
+            background: #ec4899;
+            color: white;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-pink-600">AISALON</div>
+                <div class="hidden md:flex space-x-6">
+                    <button onclick="showSection('home')" class="nav-btn nav-active px-4 py-2 rounded-full transition-all duration-300 hover:bg-pink-500 hover:text-white">Beranda</button>
+                    <button onclick="showSection('services')" class="nav-btn px-4 py-2 rounded-full transition-all duration-300 hover:bg-pink-500 hover:text-white">Layanan</button>
+                    <button onclick="showSection('booking')" class="nav-btn px-4 py-2 rounded-full transition-all duration-300 hover:bg-pink-500 hover:text-white">Pemesanan</button>
+                    <button onclick="showSection('contact')" class="nav-btn px-4 py-2 rounded-full transition-all duration-300 hover:bg-pink-500 hover:text-white">Kontak</button>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-pink-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="md:hidden mt-4 space-y-2 hidden">
+                <button onclick="showSection('home')" class="block w-full text-left px-4 py-2 rounded-lg hover:bg-pink-100">Beranda</button>
+                <button onclick="showSection('services')" class="block w-full text-left px-4 py-2 rounded-lg hover:bg-pink-100">Layanan</button>
+                <button onclick="showSection('booking')" class="block w-full text-left px-4 py-2 rounded-lg hover:bg-pink-100">Pemesanan</button>
+                <button onclick="showSection('contact')" class="block w-full text-left px-4 py-2 rounded-lg hover:bg-pink-100">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section min-h-screen">
+        <!-- Hero Section -->
+        <div class="container mx-auto px-6 py-20">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-7xl font-bold text-pink-700 mb-6 floating-animation">AISALON</h1>
+                <p class="text-xl md:text-2xl text-pink-600 mb-8">Salon Premium Panggilan ke Rumah Anda</p>
+                <div class="peach-gradient text-white px-8 py-4 rounded-full inline-block text-lg font-semibold shadow-lg mb-8">
+                    ✨ Kecantikan di Ujung Jari Anda ✨
+                </div>
+                <div class="mt-8">
+                    <button onclick="showSection('services')" class="bg-white text-pink-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-pink-200 hover:border-pink-400">
+                        Lihat Semua Layanan 💅
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl text-center floating-animation">
+                    <div class="text-4xl mb-4">💅</div>
+                    <h3 class="text-xl font-bold text-pink-700 mb-3">Nail Art Premium</h3>
+                    <p class="text-pink-600">Desain kuku cantik dengan produk berkualitas tinggi</p>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl text-center floating-animation" style="animation-delay: 0.5s;">
+                    <div class="text-4xl mb-4">💄</div>
+                    <h3 class="text-xl font-bold text-pink-700 mb-3">Make Up Artist</h3>
+                    <p class="text-pink-600">Riasan profesional untuk berbagai acara spesial</p>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl text-center floating-animation" style="animation-delay: 1s;">
+                    <div class="text-4xl mb-4">💇‍♀️</div>
+                    <h3 class="text-xl font-bold text-pink-700 mb-3">Hair Styling</h3>
+                    <p class="text-pink-600">Perawatan dan styling rambut di kenyamanan rumah</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section-hidden min-h-screen py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-700 mb-16">Menu Layanan Kami</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="photo-frame m-4">
+                        <img src="naya.jpg" alt="Nail Art Premium" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-3">Nail Art Premium</h3>
+                        <p class="text-gray-600 mb-4">Desain kuku artistik dengan rhinestone dan gel</p>
+                        <div class="text-2xl font-bold text-pink-600">Rp 150.000</div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="photo-frame m-4">
+                        <img src="cewe.jpg" alt="Make Up Natural" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-3">Make Up Natural</h3>
+                        <p class="text-gray-600 mb-4">Riasan natural untuk sehari-hari</p>
+                        <div class="text-2xl font-bold text-pink-600">Rp 200.000</div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="photo-frame m-4">
+                        <img src="gla.jpg" alt="Make Up Glamour" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-3">Make Up Glamour</h3>
+                        <p class="text-gray-600 mb-4">Riasan glamour untuk acara spesial</p>
+                        <div class="text-2xl font-bold text-pink-600">Rp 350.000</div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="photo-frame m-4">
+                        <img src="mour.jpg" alt="Hair Styling" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-pink-700 mb-3">Hair Styling</h3>
+                        <p class="text-gray-600 mb-4">Styling rambut untuk berbagai acara</p>
+                        <div class="text-2xl font-bold text-pink-600">Rp 250.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section section-hidden min-h-screen py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-700 mb-16">Pemesanan Layanan</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Nama Lengkap</label>
+                            <input type="text" name="nama" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Nomor WhatsApp</label>
+                            <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-pink-700 font-semibold mb-2">Alamat Lengkap</label>
+                        <textarea name="alamat" required rows="3" class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Pilih Layanan</label>
+                            <select name="layanan" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                                <option value="">Pilih Layanan</option>
+                                <option value="Nail Art Premium - Rp 150.000">Nail Art Premium - Rp 150.000</option>
+                                <option value="Make Up Natural - Rp 200.000">Make Up Natural - Rp 200.000</option>
+                                <option value="Make Up Glamour - Rp 350.000">Make Up Glamour - Rp 350.000</option>
+                                <option value="Hair Styling - Rp 250.000">Hair Styling - Rp 250.000</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Tanggal & Waktu</label>
+                            <input type="datetime-local" name="jadwal" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                    </div>
+                    
+                    <!-- Google Sheets Integration Input -->
+                    <input type="hidden" name="timestamp" id="timestamp">
+                    <input type="hidden" name="type" value="booking">
+                    
+                    <button type="submit" class="w-full peach-gradient text-white py-4 rounded-lg font-semibold text-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Pesan Sekarang 💅
+                    </button>
+                </form>
+                
+                <div id="bookingSuccess" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                    ✅ Pesanan berhasil dikirim! Kami akan menghubungi Anda segera.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-hidden min-h-screen py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-700 mb-16">Hubungi Kami</h2>
+            
+            <div class="max-w-2xl mx-auto">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-pink-700 mb-6">Kirim Pesan</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Nama</label>
+                            <input type="text" name="nama" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                        <div>
+                            <label class="block text-pink-700 font-semibold mb-2">Pesan</label>
+                            <textarea name="pesan" required rows="5" class="w-full px-4 py-3 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+                        </div>
+                        
+                        <!-- Google Sheets Integration Input -->
+                        <input type="hidden" name="timestamp" id="contactTimestamp">
+                        <input type="hidden" name="type" value="contact">
+                        
+                        <button type="submit" class="w-full peach-gradient text-white py-4 rounded-lg font-semibold text-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                            Kirim Pesan 💌
+                        </button>
+                    </form>
+                    
+                    <div id="contactSuccess" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                        ✅ Pesan berhasil dikirim! Terima kasih atas pesan Anda.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">AISALON</h3>
+                    <p class="text-pink-200">Salon premium panggilan terpercaya dengan layanan berkualitas tinggi di kenyamanan rumah Anda.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan</h4>
+                    <ul class="space-y-2 text-pink-200">
+                        <li>Nail Art Premium</li>
+                        <li>Make Up Natural</li>
+                        <li>Make Up Glamour</li>
+                        <li>Hair Styling</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-pink-200">
+                        <li>📱 +62 812-3456-7890</li>
+                        <li>📧 info@aisalon.com</li>
+                        <li>📍 Jakarta & Sekitarnya</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/aisalon" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center hover:from-purple-600 hover:to-pink-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-pink-700 mt-8 pt-8 text-center text-pink-200">
+                <p>&copy; 2024 AISALON. All rights reserved. | Salon Premium Panggilan Terpercaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('section-hidden');
+            
+            // Update navigation active state
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('nav-active');
+            });
+            event.target.classList.add('nav-active');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Start falling animation for the new section
+            startFallingAnimation();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Falling salon items animation
+        function createFallingItem() {
+            const items = ['💅', '💄', '💇‍♀️', '✂️', '🎀', '💆‍♀️', '🌸', '💖', '💨'];
+            const item = document.createElement('div');
+            item.className = 'falling-item falling-animation';
+            item.textContent = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            item.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.body.appendChild(item);
+            
+            // Remove item after animation
+            setTimeout(() => {
+                if (item.parentNode) {
+                    item.parentNode.removeChild(item);
+                }
+            }, 6000);
+        }
+
+        // Hair dryer falling animation for each page
+        function createFallingHairDryer() {
+            const item = document.createElement('div');
+            item.className = 'falling-item falling-animation';
+            item.textContent = '💨';
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            item.style.animationDelay = Math.random() * 1 + 's';
+            item.style.fontSize = '2.5rem';
+            
+            document.body.appendChild(item);
+            
+            // Remove item after animation
+            setTimeout(() => {
+                if (item.parentNode) {
+                    item.parentNode.removeChild(item);
+                }
+            }, 6000);
+        }
+
+        function startFallingAnimation() {
+            // Clear existing intervals
+            if (window.fallingInterval) {
+                clearInterval(window.fallingInterval);
+            }
+            if (window.hairDryerInterval) {
+                clearInterval(window.hairDryerInterval);
+            }
+            
+            // Create falling items
+            window.fallingInterval = setInterval(createFallingItem, 800);
+            
+            // Create falling hair dryers
+            window.hairDryerInterval = setInterval(createFallingHairDryer, 1200);
+            
+            // Stop after 10 seconds
+            setTimeout(() => {
+                if (window.fallingInterval) {
+                    clearInterval(window.fallingInterval);
+                }
+                if (window.hairDryerInterval) {
+                    clearInterval(window.hairDryerInterval);
+                }
+            }, 10000);
+        }
+
+        // Google Sheets Integration Configuration
+        // Ganti dengan URL Google Apps Script Web App Anda
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxfnD0S644-SLC2NNUdlz8Ig-qbXWfBRqHVwMkIqs1zVNPcs2jhBOwZPGw1xZ8vTekOw/exec';
+        
+        // Function to submit data to Google Sheets
+        async function submitToGoogleSheets(data, formType) {
+            try {
+                // Tambahkan timestamp dan tipe form
+                data.timestamp = new Date().toLocaleString('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                data.type = formType;
+                
+                // Buat form data untuk menghindari CORS
+                const formData = new FormData();
+                Object.keys(data).forEach(key => {
+                    formData.append(key, data[key]);
+                });
+                
+                // Submit menggunakan fetch dengan mode no-cors
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                
+                return true; // no-cors selalu return opaque response
+            } catch (error) {
+                console.error('Error submitting to Google Sheets:', error);
+                return false;
+            }
+        }
+
+        // Form submissions with Google Sheets integration
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Disable submit button
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Submit to Google Sheets
+            const success = await submitToGoogleSheets(data, 'booking');
+            
+            // Show success message (karena no-cors, kita asumsikan berhasil)
+            document.getElementById('bookingSuccess').classList.remove('hidden');
+            this.reset();
+            
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('bookingSuccess').classList.add('hidden');
+            }, 5000);
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Disable submit button
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Submit to Google Sheets
+            const success = await submitToGoogleSheets(data, 'contact');
+            
+            // Show success message (karena no-cors, kita asumsikan berhasil)
+            document.getElementById('contactSuccess').classList.remove('hidden');
+            this.reset();
+            
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('contactSuccess').classList.add('hidden');
+            }, 5000);
+        });
+
+        // Start falling animation on page load
+        window.addEventListener('load', function() {
+            startFallingAnimation();
+        });
+
+        // Smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for booking to today
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().slice(0, 16);
+            document.querySelector('input[name="jadwal"]').min = minDate;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a4f8bde357df9f',t:'MTc1OTc1MTc0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
